@@ -1,0 +1,10 @@
+# Vision (traffic-sign / speed-limit) trainer deps. Python 3.11/3.12/3.13 (NOT 3.14).
+# TensorFlow path (produces the bundled signs.tflite):
+tensorflow>=2.16
+scikit-learn>=1.4
+numpy>=1.26
+# Optional PyTorch path (train_torch.py -> ONNX/TorchScript):
+torch>=2.2
+torchvision>=0.17
+# To convert the ONNX model to TFLite for on-device use:
+# onnx2tf>=1.19

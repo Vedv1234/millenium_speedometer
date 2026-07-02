@@ -1,0 +1,64 @@
+{
+  "version": "0.0.1-bootstrap",
+  "created_utc": "2026-06-16T11:09:19.056736+00:00",
+  "model_file": "signs_det.tflite",
+  "input": {
+    "size": 320,
+    "channels": 3,
+    "layout": "NHWC",
+    "dtype": "float32",
+    "normalization": {
+      "mean": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "comment": "0..1 scaling; shared with detectModel.ts"
+    },
+    "letterbox": true
+  },
+  "classes": [
+    "sign"
+  ],
+  "anchors": [
+    {
+      "gridSize": 20,
+      "scale": 0.1,
+      "aspectRatios": [
+        1.0,
+        0.75,
+        1.33
+      ]
+    },
+    {
+      "gridSize": 10,
+      "scale": 0.25,
+      "aspectRatios": [
+        1.0,
+        0.75,
+        1.33
+      ]
+    },
+    {
+      "gridSize": 5,
+      "scale": 0.45,
+      "aspectRatios": [
+        1.0,
+        0.75,
+        1.33
+      ]
+    }
+  ],
+  "variances": {
+    "center": 0.1,
+    "size": 0.2
+  },
+  "score_thresh": 0.4,
+  "iou_thresh": 0.45,
+  "output_mode": "raw"
+}

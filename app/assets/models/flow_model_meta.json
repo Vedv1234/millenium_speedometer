@@ -1,0 +1,36 @@
+{
+  "version": "0.0.1-bootstrap",
+  "created_utc": "2026-06-16T19:33:35.293038+00:00",
+  "model_file": "flow.tflite",
+  "task": "optical_flow",
+  "input": {
+    "size": 256,
+    "channels": 3,
+    "frames": 2,
+    "layout": "NHWC",
+    "dtype": "float32",
+    "normalization": {
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "comment": "[-1,1] scaling (RAFT convention); shared with app/src/vision/flow/flowModel.ts"
+    }
+  },
+  "output": {
+    "size": 256,
+    "layout": "HWC",
+    "channels": 2,
+    "kind": "flow_uv",
+    "comment": "dense per-pixel (u,v) displacement in pixels at input resolution"
+  },
+  "max_features": 60,
+  "backbone_torch": "raft_small",
+  "backbone_tf": "PWC-Net-lite"
+}

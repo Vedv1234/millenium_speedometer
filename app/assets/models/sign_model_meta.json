@@ -1,0 +1,57 @@
+{
+  "version": "0.0.1-bootstrap",
+  "created_utc": "2026-06-16T10:51:05.703182+00:00",
+  "model_file": "signs.tflite",
+  "input": {
+    "size": 48,
+    "channels": 3,
+    "layout": "NHWC",
+    "dtype": "float32",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "comment": "ImageNet; shared with app/src/vision/signModel.ts"
+    }
+  },
+  "classes": [
+    "speed_20",
+    "speed_30",
+    "speed_50",
+    "speed_60",
+    "speed_70",
+    "speed_80",
+    "speed_100",
+    "speed_120",
+    "end_of_limit",
+    "stop",
+    "no_entry",
+    "other"
+  ],
+  "limits": {
+    "speed_20": 20,
+    "speed_30": 30,
+    "speed_50": 50,
+    "speed_60": 60,
+    "speed_70": 70,
+    "speed_80": 80,
+    "speed_100": 100,
+    "speed_120": 120,
+    "end_of_limit": 0,
+    "stop": null,
+    "no_entry": null,
+    "other": null
+  },
+  "output_shape": [
+    1,
+    12
+  ],
+  "min_confidence": 0.6
+}

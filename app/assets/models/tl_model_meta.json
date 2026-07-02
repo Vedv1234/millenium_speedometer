@@ -1,0 +1,48 @@
+{
+  "version": "0.0.1-bootstrap",
+  "created_utc": "2026-06-16T20:02:51.144493+00:00",
+  "model_file": "traffic_light.tflite",
+  "task": "traffic_light_state",
+  "input": {
+    "size": 64,
+    "channels": 3,
+    "layout": "NHWC",
+    "dtype": "float32",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "comment": "ImageNet on 0..1; shared with app/src/vision/trafficlight/tlModel.ts"
+    }
+  },
+  "heads": [
+    {
+      "name": "state",
+      "classes": [
+        "red",
+        "amber",
+        "green",
+        "off"
+      ]
+    },
+    {
+      "name": "shape",
+      "classes": [
+        "circle",
+        "left",
+        "forward",
+        "right"
+      ]
+    }
+  ],
+  "output_layout": "concat_logits",
+  "backbone_tf": "MobileNetV2",
+  "backbone_torch": "mobilenet_v3_small"
+}

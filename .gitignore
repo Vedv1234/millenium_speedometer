@@ -1,0 +1,36 @@
+# Node / Expo
+app/node_modules/
+app/.expo/
+app/android/
+app/ios/
+app/dist/
+*.log
+
+# Env / secrets
+app/.env
+training/serviceAccount.json
+**/serviceAccount*.json
+
+# Python
+training/.venv/
+training/__pycache__/
+training/**/__pycache__/
+training/data/
+training/artifacts/
+*.pyc
+
+# Keep the bundled models tracked (they ship in the app):
+!app/assets/models/*.tflite
+!app/assets/models/model_meta.json
+
+# Docs & READMEs (excluded from this push per request)
+README.md
+**/README.md
+docs/
+app/BUILD_ANDROID.md
+
+# IDE / tooling
+.idea/
+.claude/
+.DS_Store
+**/.DS_Store

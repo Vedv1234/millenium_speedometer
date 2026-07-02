@@ -1,0 +1,21 @@
+{
+  "comment": "Shared fixture for train/serve parity. The TS test (app/__tests__) and the Python test (training/tests) both resample these irregular samples to a 50Hz / window_size grid and must produce identical output (within 1e-4). endTime is the window end timestamp in ms.",
+  "endTime": 4000,
+  "samples": [
+    { "t": 0,    "ax": 0.0, "ay": 0.0, "az": 9.81, "gx": 0.0, "gy": 0.0, "gz": 0.0 },
+    { "t": 250,  "ax": 1.0, "ay": 0.5, "az": 9.60, "gx": 0.1, "gy": -0.1, "gz": 0.05 },
+    { "t": 520,  "ax": 2.0, "ay": 1.0, "az": 9.40, "gx": 0.2, "gy": -0.2, "gz": 0.10 },
+    { "t": 770,  "ax": 1.5, "ay": 0.8, "az": 9.55, "gx": 0.15, "gy": -0.05, "gz": 0.08 },
+    { "t": 1010, "ax": -0.5, "ay": 0.2, "az": 9.90, "gx": -0.1, "gy": 0.1, "gz": -0.02 },
+    { "t": 1300, "ax": 0.0, "ay": 0.0, "az": 9.81, "gx": 0.0, "gy": 0.0, "gz": 0.0 },
+    { "t": 1600, "ax": 3.0, "ay": -1.0, "az": 9.20, "gx": 0.3, "gy": 0.2, "gz": -0.1 },
+    { "t": 1850, "ax": 2.5, "ay": -0.5, "az": 9.30, "gx": 0.25, "gy": 0.15, "gz": -0.05 },
+    { "t": 2100, "ax": 0.5, "ay": 0.0, "az": 9.70, "gx": 0.05, "gy": 0.0, "gz": 0.0 },
+    { "t": 2400, "ax": 0.0, "ay": 0.0, "az": 9.81, "gx": 0.0, "gy": 0.0, "gz": 0.0 },
+    { "t": 2700, "ax": -1.0, "ay": 0.5, "az": 9.95, "gx": -0.2, "gy": 0.1, "gz": 0.03 },
+    { "t": 3000, "ax": 0.0, "ay": 0.0, "az": 9.81, "gx": 0.0, "gy": 0.0, "gz": 0.0 },
+    { "t": 3300, "ax": 1.2, "ay": 0.3, "az": 9.50, "gx": 0.12, "gy": -0.08, "gz": 0.04 },
+    { "t": 3600, "ax": 0.8, "ay": 0.1, "az": 9.65, "gx": 0.08, "gy": -0.02, "gz": 0.01 },
+    { "t": 4000, "ax": 0.0, "ay": 0.0, "az": 9.81, "gx": 0.0, "gy": 0.0, "gz": 0.0 }
+  ]
+}

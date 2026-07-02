@@ -1,0 +1,39 @@
+{
+  "version": "0.0.1-bootstrap",
+  "created_utc": "2026-06-16T15:51:47.918863+00:00",
+  "model_file": "depth.tflite",
+  "task": "monocular_depth",
+  "input": {
+    "size": 256,
+    "channels": 3,
+    "layout": "NHWC",
+    "dtype": "float32",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "comment": "ImageNet on 0..1; shared with app/src/vision/depth/depthModel.ts"
+    }
+  },
+  "output": {
+    "size": 256,
+    "layout": "HW",
+    "kind": "inverse_depth",
+    "comment": "relative inverse-depth (disparity-like); device converts + scales to metres"
+  },
+  "scale": {
+    "reference": "lane_width",
+    "lane_width_m": 3.5,
+    "comment": "monocular depth is scale-ambiguous; recover metric scale from a known reference"
+  },
+  "max_range_m": 100.0,
+  "backbone_tf": "MobileNetV2-UNet",
+  "backbone_torch": "mobilenet_v3_large-DPTHead"
+}

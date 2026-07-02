@@ -1,0 +1,42 @@
+{
+  "version": "0.0.1-bootstrap",
+  "created_utc": "2026-06-16T15:36:26.641886+00:00",
+  "model_file": "lanes_seg.tflite",
+  "task": "semantic_segmentation",
+  "input": {
+    "size": 256,
+    "channels": 3,
+    "layout": "NHWC",
+    "dtype": "float32",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "comment": "ImageNet on 0..1; shared with app/src/vision/seg/segModel.ts"
+    }
+  },
+  "output": {
+    "size": 256,
+    "layout": "HWC",
+    "logits": true,
+    "comment": "per-pixel class logits; device applies softmax+argmax"
+  },
+  "classes": [
+    "background",
+    "road",
+    "lane_marking",
+    "vehicle"
+  ],
+  "road_class": 1,
+  "lane_class": 2,
+  "vehicle_class": 3,
+  "backbone_tf": "DeepLabV3-MobileNetV2",
+  "backbone_torch": "lraspp_mobilenet_v3_large"
+}

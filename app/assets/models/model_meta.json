@@ -1,0 +1,39 @@
+{
+  "version": "0.0.1-bootstrap",
+  "created_utc": "1970-01-01T00:00:00Z",
+  "sampling": {
+    "window_size": 128,
+    "sample_rate_hz": 50,
+    "window_seconds": 2.56,
+    "hop_size": 64,
+    "channels": ["acc_x", "acc_y", "acc_z", "gyr_x", "gyr_y", "gyr_z"]
+  },
+  "normalization": {
+    "comment": "Per-channel mean/std computed over the training set. Both app (ml/normalize.ts) and trainer (model_meta.py) MUST use these exact values. Values below are gravity-aware placeholders overwritten by training.",
+    "mean": [0.0, 0.0, 9.81, 0.0, 0.0, 0.0],
+    "std": [3.0, 3.0, 3.0, 1.5, 1.5, 1.5]
+  },
+  "har": {
+    "model_file": "har.tflite",
+    "classes": ["still", "walk", "run", "bike", "vehicle"],
+    "input_shape": [1, 128, 6],
+    "output_shape": [1, 5]
+  },
+  "speed": {
+    "model_file": "speed.tflite",
+    "comment": "Inputs: window [1,128,6] and context [1,7] = [last_gps_speed_mps, time_since_gps_s, still, walk, run, bike, vehicle]. Output: speed in m/s.",
+    "window_input_shape": [1, 128, 6],
+    "context_input_shape": [1, 7],
+    "context_features": [
+      "last_gps_speed_mps",
+      "time_since_gps_s",
+      "mode_still",
+      "mode_walk",
+      "mode_run",
+      "mode_bike",
+      "mode_vehicle"
+    ],
+    "output_shape": [1, 1],
+    "good_gps_accuracy_m": 8.0
+  }
+}

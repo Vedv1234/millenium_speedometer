@@ -1,0 +1,7 @@
+# Python 3.11/3.12 -> tensorflow 2.16.x; Python 3.13 -> tensorflow >= 2.18 (Keras 3).
+# Python 3.14 is not supported by TensorFlow yet.
+tensorflow>=2.16
+numpy>=1.26
+scikit-learn>=1.4
+firebase-admin>=6.5
+requests>=2.31

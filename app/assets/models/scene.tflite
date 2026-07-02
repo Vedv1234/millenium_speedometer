@@ -1,0 +1,1 @@
+PLACEHOLDER scene.tflite — run training/vision/train_scene_torch.py (heuristic fallback works without it)
